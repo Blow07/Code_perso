@@ -1,0 +1,323 @@
+PIERRE PAPIER CISEAUX:
+
+import random
+choix_joueur=0
+while choix_joueur<1 or choix_joueur>3:
+    choix_joueur=int(input("1 Pour pierre \n2 pour feuille\n3 pour ciseaux\nChoissisez: "))
+choix_machine=(random.randrange(1,4))
+if choix_joueur==1 and choix_machine==2:
+    print("Perdu")
+elif choix_joueur==1 and choix_machine==3:
+    print("Gagné")
+elif choix_joueur==1 and choix_machine==1:
+    print("Egalité")
+if choix_joueur==2 and choix_machine==1:
+    print("Gagné")
+elif choix_joueur==2 and choix_machine==2:
+    print("Egalité")
+elif choix_joueur==2 and choix_machine==3:
+     print("Perdu")
+if choix_joueur==3 and choix_machine==1:
+    print("Perdu")
+elif choix_joueur==3 and choix_machine==2:
+    print("Gagné")
+elif choix_joueur==3 and choix_machine==3:
+     print("Egalité")
+
+//////////////////////////////////////////////////////////////
+
+CHIFFREMENT:
+
+import random
+secret=["!","§","%","$","µ","¤","?"]
+code=(input("Entrez votre code à chiffrer: "))
+code_list=(list(code))
+for indice in range(0,len(code_list)):
+    n=random.randrange(0, (len(secret)-1))
+    code_list[indice]=secret[n]
+print(f"Votre mot de passe chiffré devient {code_list}")
+
+/////////////////////////////////////////////////////////
+
+DEVINE MON NOMBRE:
+
+import random 
+first_number=random.randrange(10)
+second_number=random.randrange(10,50)
+print(f"Votre nombre se situe entre {first_number} et {second_number}")
+a_trouver=random.randrange(first_number,second_number)
+score=0
+while True:
+    joueur=int(input("Entrez votre nombre: "))
+    if joueur>a_trouver:
+        print("C'est plus bas")
+        score+=1
+    if joueur<a_trouver:
+        print("C'est plus haut")
+        score+=1
+    if joueur==a_trouver:
+        print("Vous avez gagné, bravo !")
+        break
+print(f"Votre score est de {score}")
+
+/////////////////////////////////////////////////////
+
+FIBONACI:
+
+nombre=int(input("Entrez le nombre de chiffres à afficher: "))
+first_number=0
+sum=1
+print(f"Les {nombre} premiers nombres de la suite de fibonnaci sont:\n0,  ")
+for i in range(nombre-1):
+    first_number2=sum
+    sum=sum + first_number
+    first_number=first_number2
+    print(sum)
+    
+//////////////////////////////////////////////////////////
+
+
+DICHOTOMIE, MAIS NE FONCTIONNE QUE LES 2/3:
+
+import random
+import numpy as np
+min=random.randrange(1,100)
+max=random.randrange(min+1,101)
+pas=random.randrange(1,4)
+tableau=np.arange(min,max,pas)
+print(max,min,pas)
+print(tableau,"\n")
+a_trouver=tableau[random.randrange(len(tableau))]
+print(a_trouver)
+nb_machine=0
+while nb_machine!=a_trouver:
+    if tableau[0]-a_trouver==pas:
+        nb_machine-=pas
+        break
+    elif a_trouver-tableau[0]==pas:
+        nb_machine+=pas
+        break
+    nb_machine=(tableau[0]+tableau[-1])/2
+    if a_trouver<nb_machine:
+        milieu=int(len(tableau)/2)
+        tableau=tableau[0:milieu]
+        print(tableau)
+    elif a_trouver>nb_machine:
+        milieu=int(len(tableau)/2)
+        tableau=tableau[milieu:-1]
+        print(tableau)
+    else:
+        break
+print(f"Le nombre machine est {nb_machine} et le nombre à trouver est {a_trouver}")
+
+        
+
+///////////////////////////////////////////////////////////////////////////////////////////////
+
+
+JEU DES ALLUMETTES: ( A AMELIORER )
+
+nb_allumettes=17
+print("Il reste ",nb_allumettes)
+tour=int(input("Voulez vous commencer ? 1 oui 0 non: "))
+while nb_allumettes>0:
+    if tour==1:
+        humain_retire=int(input("Combien retirez vous ? "))
+        nb_allumettes-=humain_retire
+        print("Il reste ",nb_allumettes)
+        if nb_allumettes<=0:
+            print("Vous avez gagné !;")
+            break
+    for i in range(nb_allumettes-1,0,-1):
+        if i%4==0:
+            a_retirer_machine=nb_allumettes-i
+            break
+    nb_allumettes-=a_retirer_machine
+    print("La machine à retiré",a_retirer_machine,"il reste",nb_allumettes)
+    if nb_allumettes<=0:
+        print("Vous avez perdu !")
+        break
+    tour=1
+   
+/////////////////////////////////////////////////////////////////////////////////////////
+
+CONVERSION DECIMAL A BINAIRE ( 2 METHODES DONC 2 PROGRAMMES )
+
+number=int(input("Entrez votre nombre à convertir en binaire: "))
+tableau=[]
+if number-128>=0:
+    tableau.append(1)
+    number-=128
+else:
+    tableau.append(0)
+if number-64>=0:
+    tableau.append(1)
+    number-=64
+else:
+    tableau.append(0)
+if number-32>=0:
+    tableau.append(1)
+    number-=32
+else:
+    tableau.append(0)
+if number-16>=0:
+    tableau.append(1)
+    number-=16
+else:
+    tableau.append(0)
+if number-8>=0:
+    tableau.append(1)
+    number-=8
+else:
+    tableau.append(0)
+if number-4>=0:
+    tableau.append(1)
+    number-=4
+else:
+    tableau.append(0)
+if number-2>=0:
+    tableau.append(1)
+    number-=2
+else:
+    tableau.append(0)
+if number-1>=0:
+    tableau.append(1)
+    number-=1
+else:
+    tableau.append(0)
+
+print(tableau)
+
+-----------------------------------------------------------------
+
+NE MARCHE PAS POUR ZERO
+
+number=int(input("Entrez votre nombre à convertir en binaire: "))
+tableau=[]
+newtab=[]
+while number/2>=1:
+    if number%2!=0:
+        tableau.append(1)
+        number=int(number/2)
+    elif number%2==0:
+        tableau.append(0)
+        number=int(number/2)
+tableau.append(1)
+for i in range(len(tableau)):
+    newtab.append(tableau[-i-1])
+print(newtab)
+
+////////////////////////////////////////////////////////////////////////
+
+DICHOTOMIE POUR UNE FONCTION:
+
+# Dichotomie
+b_i=int(input("Borne inferieure: "))
+b_s=int(input("Borne supérieure: "))
+n=int(input("Nombre d'étapes: "))
+def calcul(variable):
+    # On peut modifier sa fonction ici
+    fonction=variable**3+variable-1
+    return fonction
+
+for i in range(n):
+    m=(b_i+b_s)/2
+    fm=calcul(m)
+    fa=calcul(b_i)
+    fb=calcul(b_s)
+    if fa*fm>0:
+        b_i=m
+    elif fb*fm>0:
+        b_s=m
+        
+print(f"Votre intervalle à été réduit à [{b_i};{b_s}]")
+
+//////////////////////////////////////////////////////////////////////////
+
+MORPION 
+
+import random
+game=True
+
+print("Voici le plateau")
+plateau1=["0","1","2"]
+plateau2=["3","4","5"]
+plateau3=["6","7","8"]
+
+def affiche_plateau():
+    print(plateau1)
+    print(plateau2)
+    print(plateau3)
+affiche_plateau()
+
+
+def clear_table():
+    global plateau1
+    global plateau2
+    global plateau3
+    plateau1=["0","1","2"]
+    plateau2=["3","4","5"]
+    plateau3=["6","7","8"]
+    case_used.clear()
+    print("\n--------------------------------\n")
+    print("Table de jeu nettoyé: 🧹🧹🧹")    
+    affiche_plateau()
+    
+
+motif="X"
+motif_machine="M"
+case_used=[]
+
+while game:
+    # Tour joueur
+    case_joueur=int(input("Choisissez une case: "))
+    while case_joueur in case_used or case_joueur>8 or case_joueur<0:
+        print("Case invalide ou déjà choisi")
+        case_joueur=int(input("Choisissez une case: "))
+    case_used.append(case_joueur)
+    
+    if case_joueur<3:
+        plateau1[case_joueur]=motif
+    elif case_joueur<6:
+        plateau2[case_joueur-3]=motif
+    elif case_joueur<9:
+        plateau3[case_joueur-6]=motif
+    affiche_plateau()
+    
+    # Tour machine
+    case_machine=random.randrange(9)
+    while case_machine in case_used:
+        case_machine=random.randrange(9)
+    case_used.append(case_machine)
+        
+    if case_machine<3:
+        plateau1[case_machine]=motif_machine
+    elif case_machine<6:
+        plateau2[case_machine-3]=motif_machine
+    elif case_machine<9:
+        plateau3[case_machine-6]=motif_machine
+    print("Tour machine: ")
+    affiche_plateau()
+    
+    # Vérification
+    if plateau1[0]==plateau1[1]==plateau1[2]==motif_machine or plateau2[0]==plateau2[1]==plateau2[2]==motif_machine or plateau3[0]==plateau3[1]==plateau3[2]==motif_machine or plateau1[0]==plateau2[0]==plateau3[0]==motif_machine or plateau1[1]==plateau2[1]==plateau3[1]==motif_machine or plateau1[2]==plateau2[2]==plateau3[2]==motif_machine or plateau1[0]==plateau2[1]==plateau3[2]==motif_machine or plateau1[2]==plateau2[1]==plateau3[0]==motif_machine:
+        print("Partie terminé vous avez perdu !")
+        flag=int(input("Voulez vous rejouer:\nOui: 1\nNon: 2\n"))
+        if flag==1:
+            game=True
+            clear_table()
+        else:
+            game=False
+           
+    
+    elif plateau1[0]==plateau1[1]==plateau1[2]==motif or  plateau2[0]==plateau2[1]==plateau2[2]==motif or plateau3[0]==plateau3[1]==plateau3[2]==motif or plateau1[0]==plateau2[0]==plateau3[0]==motif or plateau1[1]==plateau2[1]==plateau3[1]==motif or plateau1[2]==plateau2[2]==plateau3[2]==motif or plateau1[0]==plateau2[1]==plateau3[2]==motif or plateau1[2]==plateau2[1]==plateau3[0]==motif:
+        print("Partie terminé vous avez gagné !")
+        flag=int(input("Voulez vous rejouer:\nOui: 1\nNon: 2\n"))
+        if flag==1:
+            game=True
+            clear_table()
+        else:
+            game=False
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
