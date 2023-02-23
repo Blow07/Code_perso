@@ -77,9 +77,10 @@ def Codage():
 
 # Déchiffrement:
  
-def Decodage():
-    key_input=int(input("Entrez la clé de déchiffrement: "))
-    message_input=input("Entrez votre message à déchiffrer: ")
+def Decodage(key_input,message_input):
+    if key_input==None:
+        key_input=int(input("Entrez la clé de déchiffrement: "))
+        message_input=input("Entrez votre message à déchiffrer: ")
     words=[]
     for word in message_input:
         words.append(word)
@@ -118,23 +119,32 @@ def Decodage():
  
     
 def Attaque_cesar():
-    pass
+    message_input=input("Entrez votre message à déchiffrer: ")
+    for i in range(1,27):
+        Decodage(i,message_input)
 
-choix=int(input("----Bienvenu dans ce programme de Cryptographie----------\n Que voulez faire \n Chiffrer 1\n Dechiffrer 2\n Attaquer 3\n"))
-if choix==1:
-    algo=int(input("Quel algorithme de chiffrement voulez vous utiliser ?\n Code_césar, le code de césar consiste à un décalage des lettres selon une clé donné, seulement 26 possibilités (Sécurité faible) 1\n\n Chiffrement par substitution, il existe un nombre de possibilités égale à 26!(factorielle) (Sécurité moyenne) 2\n\n Troisième 3 (Sécurité elevé)\n\n"))
-    if algo==1:
-        Codage()
-elif choix==2:
-    algo=int(input("Quel algorithme de déchiffrement utiliser ?\n Déchiffrement d'un code césar 1\n Déchiffrement d'un code substitué 2\n Déchiffrement ... 3\n"))
-    if algo==1:
-        Decodage()
-elif choix==3:
-    algo=int(input("Quel algorithme d'attaque utiliser ?\n Attaque force brute d'un code césar 1\n"))
-    if algo==1:
-        Attaque_cesar()
-        
-restart=int(input("Voulez vous réessayer ?\nOui 1\nNon 2"))
+
+while True:
+    choix=int(input("----Bienvenu dans ce programme de Cryptographie----------\n Que voulez faire ?\n Chiffrer 1\n Dechiffrer 2\n Attaquer 3\n"))
+    if choix==1:
+        algo=int(input("Quel algorithme de chiffrement voulez vous utiliser ?\n Code_césar, le code de césar consiste à un décalage des lettres selon une clé donné, seulement 26 possibilités (Sécurité faible) 1\n\n Chiffrement par substitution, il existe un nombre de possibilités égale à 26!(factorielle) (Sécurité moyenne) 2\n\n Troisième 3 (Sécurité elevé)\n\n"))
+        if algo==1:
+            Codage()
+    elif choix==2:
+        algo=int(input("Quel algorithme de déchiffrement utiliser ?\n Déchiffrement d'un code césar 1\n Déchiffrement d'un code substitué 2\n Déchiffrement ... 3\n"))
+        if algo==1:
+
+            Decodage(key_input=None,message_input=None)
+    elif choix==3:
+        algo=int(input("Quel algorithme d'attaque utiliser ?\n Attaque force brute d'un code césar 1\n"))
+        if algo==1:
+            Attaque_cesar()
+            
+    restart=int(input("Voulez vous réessayer ?\nOui 1\nNon 2: "))
+    if restart==1:
+        pass
+    else:
+        break
 
     
     
