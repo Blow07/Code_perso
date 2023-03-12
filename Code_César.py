@@ -19,18 +19,9 @@ dic[" "]=0
 
 # Affichage
 def Affichage(code):
-    resultat=[] 
-    code.append(" ")
-    chaine=""
-    for letter in code:
-        if letter!=" ":
-            chaine=chaine+letter
-        else:
-            resultat.append(chaine)
-            chaine=""
-            
-    resultat=" ".join(resultat)        
-    print(f"Voici votre code:  {resultat}")
+   resultat = "".join(code)
+   print(f"Voici votre code : {resultat}")
+
  
 
 # Codage 
