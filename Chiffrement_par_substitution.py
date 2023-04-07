@@ -187,7 +187,7 @@ def Attaque_Subs():
     balise="" 
     global dico_start_copy # Ces deux derniers permettent de savoir si la deuxiéme chance à améliorer la plausibilité et si c'est le cas au continu avec le dictionnaire qui la permit sinon on reprend le dictionnaire obtenu lors de la 1ere boucle 
     
-    for i in range(80000): 
+    for i in range(50000): 
         
         if balise=="keep":
             dico_start=dico_start_copy
@@ -210,7 +210,7 @@ def Attaque_Subs():
             counter+=1
             
         # Deuxiéme chance  
-        if counter>500 and (plausibilite-Calculate_pls(sortie))<=3: # Si la permutation n'as pas trop agravé la sortie et que les probabilités stagnent on tente de continuer avec ce dictionnaire
+        if counter>1000 and (plausibilite-Calculate_pls(sortie))<=3.5: # Si la permutation n'as pas trop agravé la sortie et que les probabilités stagnent on tente de continuer avec ce dictionnaire
         
             dico_start_copy=dico_start.copy() # On garde en mémoire le dictionnaire de début au cas où la deuxieme chance n'aboutit pas
             dico_start=new_dico # On commence à permuter avec ce dictionnaire même si elle vient d'aggraver la plausibilité (Principe de Metropolis)
@@ -240,7 +240,8 @@ def Attaque_Subs():
     
     print(phras[-1])
 
-
+Codage()
+"""le soleil se levait lentement a lhorizon illuminant le ciel de teintes chaudes et dorees les oiseaux commençaient a chanter doucement annoncant larrivee dune nouvelle journee au loin on pouvait entendre le bruit de leau qui coulait dans la riviere apportant un calme apaisant a latmosphere matinale"""
 Calculate_pls("wqsjqdr cmck mil dsm zhraim mcrklm zarfaklmemsl ms frascaki gdk omvrakl mlrm aiimp nqsx zqdr gdm eqs ksokcm om zrqwawknklm akl dsm vanmdrm aiimp znadikwnm wqs ms vrak jm sm iaki zai gdqk mcrkrm omiqnm")            
 Calculate_pls("vonlosq ueui ect sne phqace euqite paqfaitewent en fqanuaic rsi debqait etqe accez kong posq rse won indiue de pqovavikite ait sne bakesqe accez pkascivke von en bqai le ne caic pac rsoi euqiqe decoke")
 Calculate_pls("bonjour ceci est une phrase ecrite parfaitement en francais qui devrait etre assez long pour que mon indice de probabilite ait une valeure assez plausible bon en vrai je ne sais pas quoi ecrire desole mais je pense bien que cette facon de travailler ou d ecrire du code ne correspond pas a la meilleure du coup j en ai marre") #Decodage(message_input=None, key_input=None, flag=None)

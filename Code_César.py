@@ -57,13 +57,14 @@ def Codage():
         else:
             image.append(0)
     
+    print(image)
     code=[]
     for v in image:
         for key,val in dic.items():
             if val==v:
                 code.append(key)
                
-    
+    print(code)
     Affichage(code)
 
 # Déchiffrement:
