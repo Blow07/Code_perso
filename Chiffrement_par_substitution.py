@@ -233,15 +233,12 @@ def Attaque_Subs():
                      phras.append(sortie)
                      
                      balise="keep"
-                     
     
                      break
-                 
-    
     print(phras[-1])
 
 Codage()
-"""le soleil se levait lentement a lhorizon illuminant le ciel de teintes chaudes et dorees les oiseaux commençaient a chanter doucement annoncant larrivee dune nouvelle journee au loin on pouvait entendre le bruit de leau qui coulait dans la riviere apportant un calme apaisant a latmosphere matinale"""
+"""le soleil se levait lentement a l horizon illuminant le ciel de teintes chaudes et dorees les oiseaux commençaient a chanter doucement annoncant l arrivee dune nouvelle journee au loin on pouvait entendre le bruit de l eau qui coulait dans la riviere apportant un calme apaisant a l atmosphere matinale"""
 Calculate_pls("wqsjqdr cmck mil dsm zhraim mcrklm zarfaklmemsl ms frascaki gdk omvrakl mlrm aiimp nqsx zqdr gdm eqs ksokcm om zrqwawknklm akl dsm vanmdrm aiimp znadikwnm wqs ms vrak jm sm iaki zai gdqk mcrkrm omiqnm")            
 Calculate_pls("vonlosq ueui ect sne phqace euqite paqfaitewent en fqanuaic rsi debqait etqe accez kong posq rse won indiue de pqovavikite ait sne bakesqe accez pkascivke von en bqai le ne caic pac rsoi euqiqe decoke")
 Calculate_pls("bonjour ceci est une phrase ecrite parfaitement en francais qui devrait etre assez long pour que mon indice de probabilite ait une valeure assez plausible bon en vrai je ne sais pas quoi ecrire desole mais je pense bien que cette facon de travailler ou d ecrire du code ne correspond pas a la meilleure du coup j en ai marre") #Decodage(message_input=None, key_input=None, flag=None)

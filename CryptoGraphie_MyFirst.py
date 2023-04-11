@@ -111,7 +111,7 @@ def Decodage_Cesar(key_input,message_input):
         for key,val in dic_cesar.items():
             if val==v:
                 code.append(key)
-    Affichage(code)
+    Affichage(code,flag="prin t")
  
     
 def Attaque_cesar():
@@ -148,8 +148,6 @@ def Codage():
             dic[key],dic[key_of_subsitued_val]=random_val,val
     
     
-    print(original)
-    print(dic)
     # Transformation compléte du dictionnaire de substitution ou dic 
     for key,val in dic.items():
         original_value=[k  for (k, v) in original.items() if v == val]
@@ -289,32 +287,36 @@ def Attaque_Subs():
     balise="" 
     global dico_start_copy # Ces deux derniers permettent de savoir si la deuxiéme chance à améliorer la plausibilité et si c'est le cas au continu avec le dictionnaire qui la permit sinon on reprend le dictionnaire obtenu lors de la 1ere boucle 
     
-    for i in range(80000): 
+    for i in range(50000): 
+        
         if balise=="keep":
             dico_start=dico_start_copy
-              
+           
+            
         print(dico_start,"----------------")
             
         new_dico=Permutation(dico_start)
         sortie=Decodage(message_input, new_dico, flag="don t print")
-
+        
         print(Calculate_pls(sortie),plausibilite)
        
         if Calculate_pls(sortie)>plausibilite:
             plausibilite=Calculate_pls(sortie)
             dico_start=new_dico
             phras.append(sortie)
-            counter=0    
+            counter=0
+            
         else:
             counter+=1
             
         # Deuxiéme chance  
-        if counter>500 and (plausibilite-Calculate_pls(sortie))<=3: # Si la permutation n'as pas trop agravé la sortie et que les probabilités stagnent on tente de continuer avec ce dictionnaire
+        if counter>1000 and (plausibilite-Calculate_pls(sortie))<=3.5: # Si la permutation n'as pas trop agravé la sortie et que les probabilités stagnent on tente de continuer avec ce dictionnaire
+        
             dico_start_copy=dico_start.copy() # On garde en mémoire le dictionnaire de début au cas où la deuxieme chance n'aboutit pas
             dico_start=new_dico # On commence à permuter avec ce dictionnaire même si elle vient d'aggraver la plausibilité (Principe de Metropolis)
             counter=0
-            
             for i in range(40):
+                 
                  print(dico_start,"----------------")
                  new_dico=Permutation(dico_start)
                  sortie=Decodage(message_input, new_dico, flag="don t print")
@@ -327,6 +329,7 @@ def Attaque_Subs():
                      plausibilite=Calculate_pls(sortie)
                      dico_start=new_dico
                      phras.append(sortie)
+                     
                      balise="keep"
     
                      break
@@ -336,19 +339,27 @@ def Attaque_Subs():
 
 while True:
     choix=int(input("----Bienvenu dans ce programme de Cryptographie----------\n Que voulez faire ?\n Chiffrer 1\n Dechiffrer 2\n Attaquer 3\n"))
+    
     if choix==1:
         algo=int(input("Quel algorithme de chiffrement voulez vous utiliser ?\n Code_césar, le code de césar consiste à un décalage des lettres selon une clé donné, seulement 26 possibilités (Sécurité faible) 1\n\n Chiffrement par substitution, il existe un nombre de possibilités égale à 26!(factorielle) (Sécurité moyenne) 2\n\n Troisième 3 (Sécurité elevé)\n\n"))
         if algo==1:
             Codage_Cesar()
+        elif algo==2:
+            Codage()
+            
     elif choix==2:
         algo=int(input("Quel algorithme de déchiffrement utiliser ?\n Déchiffrement d'un code césar 1\n Déchiffrement d'un code substitué 2\n Déchiffrement ... 3\n"))
         if algo==1:
-
             Decodage_Cesar(key_input=None,message_input=None)
+        elif algo==2:
+            Decodage(message_input=None, key_input=None, flag="prin t")
+            
     elif choix==3:
-        algo=int(input("Quel algorithme d'attaque utiliser ?\n Attaque force brute d'un code césar 1\n"))
+        algo=int(input("Quel algorithme d'attaque utiliser ?\n Attaque force brute d'un code césar 1\n Attaque par echantillon probabiliste utilisant les algorithmes MCMC et Metropolis sur un code substitué 2\n"))
         if algo==1:
             Attaque_cesar()
+        elif algo==2:
+            Attaque_Subs()
             
     restart=int(input("Voulez vous réessayer ?\nOui 1\nNon 2: "))
     if restart==1:
